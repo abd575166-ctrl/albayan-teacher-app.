@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#065f46">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="منصة البيان">
+    <title>منصة البيان | المساعد الذكي لمعلم اللغة العربية</title>
+
+    <!-- أيقونة مدمجة بصيغة SVG لتظهر كصورة واضحة عند الإضافة للشاشة الرئيسية -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23065f46'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23f59e0b' stroke-width='10' stroke-opacity='0.65'/%3E%3Cpath d='M128 156c0-18 14-32 32-32h80v264h-80c-18 0-32-14-32-32V156zm256 0c0-18-14-32-32-32h-80v264h80c18 0 32-14 32-32V156z' fill='%23ecfdf5'/%3E%3Cpath d='M256 124v264' stroke='%23d97706' stroke-width='12'/%3E%3Ccircle cx='256' cy='96' r='16' fill='%23fbbf24'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23065f46'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23f59e0b' stroke-width='10' stroke-opacity='0.65'/%3E%3Cpath d='M128 156c0-18 14-32 32-32h80v264h-80c-18 0-32-14-32-32V156zm256 0c0-18-14-32-32-32h-80v264h80c18 0 32-14 32-32V156z' fill='%23ecfdf5'/%3E%3Cpath d='M256 124v264' stroke='%23d97706' stroke-width='12'/%3E%3Ccircle cx='256' cy='96' r='16' fill='%23fbbf24'/%3E%3C/svg%3E">
+
+    <!-- ملف تعريف التطبيق PWA مدمج ليعمل كتطبيق مستقل -->
+    <script>
+        (function() {
+            const iconSvg = encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='%23065f46'/><rect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23f59e0b' stroke-width='10' stroke-opacity='0.65'/><path d='M128 156c0-18 14-32 32-32h80v264h-80c-18 0-32-14-32-32V156zm256 0c0-18-14-32-32-32h-80v264h80c18 0 32-14 32-32V156z' fill='%23ecfdf5'/><path d='M256 124v264' stroke='%23d97706' stroke-width='12'/><circle cx='256' cy='96' r='16' fill='%23fbbf24'/></svg>");
+            const manifest = {
+                name: "منصة البيان التعليمية",
+                short_name: "منصة البيان",
+                description: "المساعد الذكي لمعلم وطلاب اللغة العربية",
+                start_url: "./",
+                display: "standalone",
+                background_color: "#064e3b",
+                theme_color: "#065f46",
+                dir: "rtl",
+                lang: "ar",
+                icons: [
+                    {
+                        src: `data:image/svg+xml,${iconSvg}`,
+                        sizes: "512x512",
+                        type: "image/svg+xml",
+                        purpose: "any maskable"
+                    }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            const manifestUrl = URL.createObjectURL(blob);
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = manifestUrl;
+            document.head.appendChild(link);
+        })();
+    </script>
+
+    <!-- تحميل خط تجوال وكايرو من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- تحميل مكتبة Marked لتنسيق مخرجات الذكاء الاصطناعي -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        amber: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* تنسيق محتوى الخطة المولدة بالذكاء الاصطناعي */
+        .markdown-content h1, .markdown-content h2, .markdown-content h3 {
+            color: #064e3b;
+            font-weight: 700;
+            margin-top: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        .markdown-content h2 { font-size: 1.25rem; border-bottom: 2px solid #d1fae5; padding-bottom: 0.4rem; }
+        .markdown-content h3 { font-size: 1.1rem; color: #047857; }
+        .markdown-content p { margin-bottom: 0.75rem; line-height: 1.75; color: #334155; }
+        .markdown-content ul, .markdown-content ol { margin-right: 1.5rem; margin-bottom: 1rem; list-style-type: disc; color: #334155; }
+        .markdown-content li { margin-bottom: 0.4rem; line-height: 1.6; }
+        .markdown-content strong { color: #0f172a; font-weight: 700; }
+        .markdown-content blockquote {
+            border-right: 4px solid #f59e0b;
+            background-color: #fffbeb;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            color: #92400e;
+        }
+
+        /* تنسيق الطباعة */
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: white !important; }
+            .print-only-container {
+                width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+            }
+        }
+
+        /* شريط تمرير أنيق */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- شريط التنقل العلوي -->
+    <header class="bg-gradient-to-l from-emerald-900 via-emerald-800 to-teal-900 text-white shadow-md no-print sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-amber-500/20 p-2.5 rounded-xl border border-amber-400/30">
+                        <i data-lucide="book-open-check" class="w-7 h-7 text-amber-300"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">منصة البيان التعليمية</h1>
+                        <p class="text-xs sm:text-sm text-emerald-200">المساعد الذكي لمعلم اللغة العربية لإدارة الصفوف وتصميم الخطط الدراسية</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap justify-center">
+                    <button onclick="loadDemoData()" class="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm px-3.5 py-2 rounded-xl transition border border-white/15 cursor-pointer">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+                        <span>تعبئة بيانات تجريبية</span>
+                    </button>
+                    <button onclick="openNewClassModal()" class="flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition shadow-sm cursor-pointer">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>إضافة صف / شعبة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- نظام الإشعارات المخصص (بديل alert) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 no-print"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- شريط اختيار الصف / الشعبة -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 mb-6 no-print">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <label for="class-selector" class="text-sm font-bold text-slate-700 whitespace-nowrap flex items-center gap-1.5">
+                        <i data-lucide="users" class="w-4 h-4 text-emerald-700"></i>
+                        الصف الحالي:
+                    </label>
+                    <select id="class-selector" onchange="switchClass(this.value)" class="w-full md:w-80 bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-emerald-600 focus:border-emerald-600 block p-2.5 font-semibold">
+                        <!-- يتم تعبئتها ديناميكياً -->
+                    </select>
+                </div>
+                
+                <div id="class-meta-badges" class="flex flex-wrap items-center gap-2 text-xs">
+                    <!-- شارات معلومات الصف -->
+                </div>
+            </div>
+        </div>
+
+        <!-- حالة عدم وجود صفوف -->
+        <div id="empty-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center my-8">
+            <div class="w-16 h-16 bg-emerald-50 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="folder-plus" class="w-8 h-8"></i>
+            </div>
+            <h2 class="text-xl font-bold text-slate-800 mb-2">لا توجد صفوف دراسية مسجلة بعد</h2>
+            <p class="text-slate-500 max-w-md mx-auto mb-6 text-sm leading-relaxed">ابدأ بإضافة صفك الدراسي الأول (مثل: الثاني المتوسط - شعبة أ) وحدد فرع اللغة العربية وعدد الطلاب، أو جرب المنصة فوراً ببيانات جاهزة.</p>
+            <div class="flex justify-center gap-3 flex-wrap">
+                <button onclick="openNewClassModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-5 py-2.5 rounded-xl transition flex items-center gap-2 text-sm">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    إنشاء صف جديد
+                </button>
+                <button onclick="loadDemoData()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold px-5 py-2.5 rounded-xl transition flex items-center gap-2 text-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    تحميل بيانات تجريبية
+                </button>
+            </div>
+        </div>
+
+        <!-- لوحة العمل الرئيسية (تظهر عند وجود صف محدد) -->
+        <div id="workspace" class="space-y-6">
+            
+            <!-- بطاقات الإحصائيات السريعة -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 no-print">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-blue-50 text-blue-600 rounded-xl">
+                        <i data-lucide="user-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium">الطلاب المسجلون / السعة</p>
+                        <p id="stat-count" class="text-xl font-extrabold text-slate-800 mt-0.5">0 / 0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium">متوسط درجات الصف</p>
+                        <p id="stat-avg" class="text-xl font-extrabold text-slate-800 mt-0.5">0%</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-amber-50 text-amber-600 rounded-xl">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium">مؤشر الفروق الفردية</p>
+                        <p id="stat-gap" class="text-sm font-bold text-slate-800 mt-1">متوازن</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-rose-50 text-rose-600 rounded-xl">
+                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium">يحتاجون دعماً عاجلاً</p>
+                        <p id="stat-support" class="text-xl font-extrabold text-rose-600 mt-0.5">0 طلاب</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط توزيع المستويات البصري -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm no-print">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-bold text-slate-700">توزيع مستويات الطلاب في القاعة</span>
+                    <div class="flex flex-wrap gap-3 text-xs">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> ممتاز (<span id="lvl-excellent-count">0</span>)</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> جيد (<span id="lvl-good-count">0</span>)</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> متوسط (<span id="lvl-avg-count">0</span>)</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> ضعيف/دعم (<span id="lvl-weak-count">0</span>)</span>
+                    </div>
+                </div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">
+                    <div id="bar-excellent" class="bg-emerald-500 h-full transition-all duration-500" style="width: 0%"></div>
+                    <div id="bar-good" class="bg-blue-500 h-full transition-all duration-500" style="width: 0%"></div>
+                    <div id="bar-avg" class="bg-amber-500 h-full transition-all duration-500" style="width: 0%"></div>
+                    <div id="bar-weak" class="bg-rose-500 h-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- الشبكة الرئيسية: يمين (إدارة الطلاب) / يسار (الخطة الذكية والمساعد التفاعلي) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- العمود الأيمن: إدارة بيانات الطلاب (5 أعمدة) -->
+                <div class="lg:col-span-5 space-y-5 no-print">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                        <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
+                            <h2 class="font-bold text-slate-800 flex items-center gap-2 text-base">
+                                <i data-lucide="user-plus" class="w-5 h-5 text-emerald-700"></i>
+                                إضافة وتقييم الطلاب
+                            </h2>
+                            <button onclick="deleteCurrentClass()" class="text-xs text-rose-600 hover:text-rose-800 font-semibold flex items-center gap-1" title="حذف الصف الحالي">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                حذف الصف
+                            </button>
+                        </div>
+                        
+                        <!-- نموذج إضافة طالب -->
+                        <form id="add-student-form" onsubmit="addStudent(event)" class="p-5 space-y-3.5 bg-white border-b border-slate-100">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">اسم الطالب الثلاثي</label>
+                                <input type="text" id="student-name" required placeholder="مثال: أحمد محمد علي" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none">
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">الدرجة (من 100)</label>
+                                    <input type="number" id="student-score" min="0" max="100" required placeholder="85" oninput="autoSelectLevel(this.value)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">المستوى الدراسي</label>
+                                    <select id="student-level" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none">
+                                        <option value="ممتاز">ممتاز</option>
+                                        <option value="جيد">جيد</option>
+                                        <option value="متوسط" selected>متوسط</option>
+                                        <option value="ضعيف">ضعيف / يحتاج دعم</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات تربوية أو لغوية (اختياري)</label>
+                                <input type="text" id="student-notes" placeholder="مثال: ضعف في الإملاء، متميز في الإلقاء، كثير الحركة..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none">
+                            </div>
+
+                            <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2 text-sm shadow-sm cursor-pointer">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                إضافة الطالب للقائمة
+                            </button>
+                        </form>
+
+                        <!-- قائمة الطلاب المسجلين -->
+                        <div class="p-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-xs font-bold text-slate-600">سجل طلاب الشعبة (<span id="students-list-count">0</span>)</span>
+                                <input type="text" id="search-student" onkeyup="renderStudents()" placeholder="بحث عن طالب..." class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 w-40 outline-none focus:border-emerald-500">
+                            </div>
+                            
+                            <div id="students-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1">
+                                <!-- يتم تعبئة بطاقات الطلاب هنا -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: مولد الخطة الدراسية الذكي + المساعد التفاعلي للتعديل (7 أعمدة) -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <!-- بطاقة الخطة الدراسية -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden print-only-container">
+                        <div class="bg-gradient-to-l from-emerald-800 to-teal-800 text-white px-5 py-4 flex flex-wrap justify-between items-center gap-3 no-print">
+                            <div class="flex items-center gap-2.5">
+                                <i data-lucide="scroll-text" class="w-5 h-5 text-amber-300"></i>
+                                <h2 class="font-bold text-base">الخطة الدراسية المقترحة والمخصصة</h2>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="copyPlan()" id="btn-copy" class="hidden bg-white/15 hover:bg-white/25 text-white text-xs px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    نسخ الخطة
+                                </button>
+                                <button onclick="window.print()" id="btn-print" class="hidden bg-white/15 hover:bg-white/25 text-white text-xs px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                                    طباعة
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- إعدادات سريعة قبل التوليد -->
+                        <div class="p-5 bg-emerald-50/50 border-b border-emerald-100 no-print">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">الموضوع / الوحدة الدراسية المستهدفة</label>
+                                    <input type="text" id="plan-topic" placeholder="مثال: كان وأخواتها، الشعر الجاهلي، الهمزة المتوسطة..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">المدة الزمنية للخطة</label>
+                                    <select id="plan-duration" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
+                                        <option value="حصة دراسية واحدة (45 دقيقة)">حصة دراسية واحدة (45 دقيقة)</option>
+                                        <option value="أسبوع دراسي (4 حصص)" selected>أسبوع دراسي (4 حصص)</option>
+                                        <option value="أسبوعان (8 حصص)">أسبوعان (8 حصص)</option>
+                                        <option value="خطة شهرية متكاملة">خطة شهرية متكاملة</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button onclick="generateStudyPlan()" id="btn-generate" class="w-full bg-gradient-to-l from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-extrabold py-3 px-5 rounded-xl transition shadow-sm flex items-center justify-center gap-2 text-sm cursor-pointer">
+                                <i data-lucide="wand-2" class="w-5 h-5"></i>
+                                <span>توليد الخطة الدراسية الذكية بناءً على بيانات الطلاب</span>
+                            </button>
+                        </div>
+
+                        <!-- منطقة عرض الخطة -->
+                        <div class="p-6 min-h-[260px]">
+                            <!-- حالة الانتظار قبل التوليد -->
+                            <div id="plan-placeholder" class="text-center py-10">
+                                <div class="w-14 h-14 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                                    <i data-lucide="file-spreadsheet" class="w-7 h-7"></i>
+                                </div>
+                                <h3 class="font-bold text-slate-700 text-base mb-1">لم يتم توليد خطة لهذا الصف بعد</h3>
+                                <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">أدخل بيانات طلابك ودرجاتهم في القائمة الجانبية، ثم حدد الموضوع واضغط على زر التوليد ليقوم الذكاء الاصطناعي ببناء خطة تراعي الفروق الفردية في صفك.</p>
+                            </div>
+
+                            <!-- مؤشر التحميل -->
+                            <div id="plan-loading" class="hidden text-center py-12">
+                                <div class="inline-block animate-spin rounded-full h-10 w-10 border-4 border-emerald-200 border-t-emerald-700 mb-4"></div>
+                                <h3 class="font-bold text-emerald-900 text-base animate-pulse">جاري تحليل مستويات الطلاب وصياغة الخطة التربوية...</h3>
+                                <p class="text-xs text-slate-500 mt-1">يتم الآن توزيع الأنشطة الإثرائية والعلاجية بما يناسب أعداد الطلاب ودرجاتهم</p>
+                            </div>
+
+                            <!-- محتوى الخطة الفعلي -->
+                            <div id="plan-output" class="hidden markdown-content text-sm"></div>
+                        </div>
+                    </div>
+
+                    <!-- المساعد التفاعلي لتعديل الخطة وحل المشكلات الميدانية -->
+                    <div id="refinement-section" class="bg-white rounded-2xl border border-amber-200 shadow-sm overflow-hidden no-print">
+                        <div class="bg-amber-50 px-5 py-3.5 border-b border-amber-200/80 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-amber-500 text-white p-1.5 rounded-lg">
+                                    <i data-lucide="message-square-diff" class="w-4 h-4"></i>
+                                </span>
+                                <div>
+                                    <h3 class="font-bold text-slate-800 text-sm">المستشار التربوي لتعديل الخطة وحل المشكلات</h3>
+                                    <p class="text-[11px] text-slate-600">اطرح أي عقبة واجهتك في القاعة أو مستجدات جديدة ليتم تحديث الخطة فوراً</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5 space-y-4">
+                            <!-- أزرار اقتراحات سريعة للمشكلات الشائعة -->
+                            <div>
+                                <span class="text-[11px] font-bold text-slate-50 block mb-2">مشكلات ميدانية شائعة (اضغط للاختيار السريع):</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button type="button" onclick="setProblemPrompt('عدد الطلاب كبير في القاعة وهناك تشتت انتباه وصعوبة في ضبط الوقت أثناء الشرح.')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-300 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+                                        كثرة العدد وتشتت الانتباه
+                                    </button>
+                                    <button type="button" onclick="setProblemPrompt('الطلاب يواجهون صعوبة بالغة في الإعراب والتمييز بين العلامات الأصلية والفرعية.')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-300 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+                                        صعوبة الإعراب والقواعد
+                                    </button>
+                                    <button type="button" onclick="setProblemPrompt('ضيق وقت الحصة الدراسية وعدم كفايته لتطبيق الأنشطة الكتابية والشفهية معاً.')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-300 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+                                        ضيق وقت الحصة
+                                    </button>
+                                    <button type="button" onclick="setProblemPrompt('ظهرت نتائج الامتحان الشهري اليوم وكانت دون المتوقع لعدد من الطلاب المتوسطين، أحتاج خطة إنقاذ سريعة.')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-300 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+                                        تراجع درجات الامتحان الشهري
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- مربع إدخال المشكلة أو المستجدات -->
+                            <div>
+                                <textarea id="problem-input" rows="3" placeholder="اكتب هنا المشكلة التي واجهتها مع الطلاب أو أي بيانات وملاحظات جديدة تريد من التطبيق تعديل الخطة بناءً عليها..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none resize-none"></textarea>
+                            </div>
+
+                            <div class="flex justify-end">
+                                <button onclick="refineStudyPlan()" id="btn-refine" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-5 py-2.5 rounded-xl transition flex items-center gap-2 text-sm shadow-sm cursor-pointer">
+                                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                    <span>تحليل المشكلة وتحديث الخطة الدراسية</span>
+                                </button>
+                            </div>
+
+                            <!-- سجل التعديلات السابقة -->
+                            <div id="refinement-history" class="hidden pt-3 border-t border-slate-100">
+                                <p class="text-xs font-bold text-slate-600 mb-2">آخر التعديلات المطبقة على الخطة:</p>
+                                <div id="history-badges" class="space-y-1.5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- نافذة منبثقة (Modal) لإضافة صف / شعبة جديدة -->
+    <div id="new-class-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-200 overflow-hidden animate-fade-in">
+            <div class="bg-emerald-900 text-white px-5 py-4 flex justify-between items-center">
+                <h3 class="font-bold text-base flex items-center gap-2">
+                    <i data-lucide="folder-plus" class="w-5 h-5 text-amber-300"></i>
+                    إضافة صف / شعبة دراسية جديدة
+                </h3>
+                <button onclick="closeNewClassModal()" class="text-white/70 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="createNewClass(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">اسم الصف والشعبة</label>
+                    <input type="text" id="new-class-name" required placeholder="مثال: الصف الثاني المتوسط - شعبة (أ)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">فرع اللغة العربية</label>
+                        <select id="new-class-subject" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
+                            <option value="القواعد والنحو">القواعد والنحو</option>
+                            <option value="الأدب والنصوص">الأدب والنصوص</option>
+                            <option value="البلاغة والتطبيق">البلاغة والتطبيق</option>
+                            <option value="الإملاء والخط">الإملاء والخط</option>
+                            <option value="التعبير والإنشاء">التعبير والإنشاء</option>
+                            <option value="اللغة العربية (شامل)">اللغة العربية (شامل)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">العدد الكلي للطلاب بالقاعة</label>
+                        <input type="number" id="new-class-capacity" min="1" max="100" required value="30" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">وصف عام لطبيعة القاعة (اختياري)</label>
+                    <input type="text" id="new-class-desc" placeholder="مثال: قاعة مزدحمة، الحصة الأخيرة، طلاب متفاعلون..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeNewClassModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition cursor-pointer">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl transition shadow-sm cursor-pointer">حفظ الصف</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // تهيئة أيقونات Lucide
+        lucide.createIcons();
+
+        // مفتاح التخزين المحلي
+        const STORAGE_KEY = 'albayan_arabic_teacher_data_v1';
+        const apiKey = ""; // يتم حقنه تلقائياً في بيئة التشغيل
+
+        // حالة التطبيق الرئيسية
+        let appState = {
+            classes: [],
+            activeClassId: null
+        };
+
+        // تحميل البيانات عند فتح الصفحة
+        window.onload = function() {
+            loadFromStorage();
+            if (appState.classes.length === 0) {
+                // تحميل بيانات تجريبية افتراضية لأول مرة ليكون التطبيق جاهزاً للاستخدام الفوري
+                loadDemoData(true);
+            } else {
+                renderApp();
+            }
+        };
+
+        // حفظ البيانات في localStorage
+        function saveToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error("خطأ في حفظ البيانات محلياً", e);
+            }
+        }
+
+        // استرجاع البيانات من localStorage
+        function loadFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    appState = JSON.parse(saved);
+                }
+            } catch (e) {
+                console.error("خطأ في قراءة البيانات", e);
+            }
+        }
+
+        // إظهار إشعار أنيق (بديل alert)
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-emerald-900 text-white border-emerald-700',
+                error: 'bg-rose-900 text-white border-rose-700',
+                info: 'bg-slate-800 text-white border-slate-700'
+            };
+
+            const icons = {
+                success: 'check-circle',
+                error: 'alert-circle',
+                info: 'info'
+            };
+
+            toast.className = `flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `
+                <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0 text-amber-300"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // الحصول على الصف النشط حالياً
+        function getActiveClass() {
+            return appState.classes.find(c => c.id === appState.activeClassId) || null;
+        }
+
+        // تعبئة بيانات تجريبية واقعية لمعلم لغة عربية
+        function loadDemoData(silent = false) {
+            const demoClassId = 'class_' + Date.now();
+            const demoClass = {
+                id: demoClassId,
+                name: 'الثاني المتوسط - شعبة (أ)',
+                subject: 'القواعد والنحو',
+                capacity: 32,
+                description: 'قاعة متوسطة العدد، يوجد تباين واضح في مهارات الإعراب والتمييز النحوي',
+                topic: 'الفاعل ونائب الفاعل وعلامات إعرابهما',
+                duration: 'أسبوع دراسي (4 حصص)',
+                planHtml: '',
+                refinements: [],
+                students: [
+                    { id: 's1', name: 'زيد طارق محمود', score: 96, level: 'ممتاز', notes: 'سريع البديهة، يتقن الإعراب التطبيقي ويصلح قائداً لمجموعة' },
+                    { id: 's2', name: 'مريم عبد الله حسن', score: 92, level: 'ممتاز', notes: 'متميزة في استخراج الشواهد النحوية وربطها بالمعنى' },
+                    { id: 's3', name: 'علي حسين جاسم', score: 84, level: 'جيد', notes: 'يشارك بفاعلية لكنه يتسرع أحياناً في العلامات الفرعية' },
+                    { id: 's4', name: 'نور الهدى كريم', score: 78, level: 'جيد', notes: 'ملتزمة وتحتاج لتدريبات إضافية على المثنى وجمع المذكر' },
+                    { id: 's5', name: 'مصطفى سعدون إبراهيم', score: 65, level: 'متوسط', notes: 'يفهم القاعدة نظرياً ويحتاج لتبسيط عند التطبيق' },
+                    { id: 's6', name: 'فاطمة الزهراء عادل', score: 61, level: 'متوسط', notes: 'خجولة في المشاركة الشفهية رغم جودة إجاباتها الكتابية' },
+                    { id: 's7', name: 'يوسف مهند سالم', score: 45, level: 'ضعيف', notes: 'يخلط بين الفاعل والمفعول به ويحتاج تأسيساً في الجملة الفعلية' },
+                    { id: 's8', name: 'حسن علاء عبد الرزاق', score: 38, level: 'ضعيف', notes: 'ضعف في القراءة وضبط أواخر الكلمات بالحركات' }
+                ]
+            };
+
+            appState.classes.unshift(demoClass);
+            appState.activeClassId = demoClassId;
+            saveToStorage();
+            renderApp();
+            if (!silent) {
+                showToast('تم تحميل بيانات صف تجريبي لمعلم اللغة العربية بنجاح');
+            }
+        }
+
+        // التحكم بنافذة إضافة صف جديد
+        function openNewClassModal() {
+            const modal = document.getElementById('new-class-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNewClassModal() {
+            const modal = document.getElementById('new-class-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // إنشاء صف جديد
+        function createNewClass(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-class-name').value.trim();
+            const subject = document.getElementById('new-class-subject').value;
+            const capacity = parseInt(document.getElementById('new-class-capacity').value, 10) || 30;
+            const description = document.getElementById('new-class-desc').value.trim();
+
+            const newClass = {
+                id: 'class_' + Date.now(),
+                name,
+                subject,
+                capacity,
+                description,
+                topic: '',
+                duration: 'أسبوع دراسي (4 حصص)',
+                planHtml: '',
+                refinements: [],
+                students: []
+            };
+
+            appState.classes.unshift(newClass);
+            appState.activeClassId = newClass.id;
+            saveToStorage();
+            closeNewClassModal();
+            e.target.reset();
+            renderApp();
+            showToast(`تم إنشاء "${name}" بنجاح`);
+        }
+
+        // التبديل بين الصفوف
+        function switchClass(classId) {
+            appState.activeClassId = classId;
+            saveToStorage();
+            renderApp();
+        }
+
+        // حذف الصف الحالي
+        function deleteCurrentClass() {
+            const active = getActiveClass();
+            if (!active) return;
+
+            appState.classes = appState.classes.filter(c => c.id !== active.id);
+            appState.activeClassId = appState.classes.length > 0 ? appState.classes[0].id : null;
+            saveToStorage();
+            renderApp();
+            showToast('تم حذف الصف الدراسي', 'info');
+        }
+
+        // تحديد المستوى تلقائياً بناءً على الدرجة لتسهيل الإدخال على المعلم
+        function autoSelectLevel(scoreVal) {
+            const score = parseFloat(scoreVal);
+            const select = document.getElementById('student-level');
+            if (isNaN(score)) return;
+            if (score >= 88) select.value = 'ممتاز';
+            else if (score >= 75) select.value = 'جيد';
+            else if (score >= 55) select.value = 'متوسط';
+            else select.value = 'ضعيف';
+        }
+
+        // إضافة طالب جديد للصف النشط
+        function addStudent(e) {
+            e.preventDefault();
+            const active = getActiveClass();
+            if (!active) return;
+
+            const name = document.getElementById('student-name').value.trim();
+            const score = parseFloat(document.getElementById('student-score').value);
+            const level = document.getElementById('student-level').value;
+            const notes = document.getElementById('student-notes').value.trim();
+
+            active.students.unshift({
+                id: 'std_' + Date.now(),
+                name,
+                score,
+                level,
+                notes
+            });
+
+            saveToStorage();
+            e.target.reset();
+            document.getElementById('student-level').value = 'متوسط';
+            renderApp();
+            showToast(`تمت إضافة الطالب "${name}"`);
+        }
+
+        // حذف طالب
+        function removeStudent(studentId) {
+            const active = getActiveClass();
+            if (!active) return;
+
+            active.students = active.students.filter(s => s.id !== studentId);
+            saveToStorage();
+            renderApp();
+            showToast('تم حذف سجل الطالب', 'info');
+        }
+
+        // تحديث الواجهة بالكامل
+        function renderApp() {
+            const selector = document.getElementById('class-selector');
+            const emptyState = document.getElementById('empty-state');
+            const workspace = document.getElementById('workspace');
+
+            // تعبئة القائمة المنسدلة للصفوف
+            selector.innerHTML = '';
+            appState.classes.forEach(cls => {
+                const option = document.createElement('option');
+                option.value = cls.id;
+                option.textContent = `${cls.name} (${cls.subject})`;
+                if (cls.id === appState.activeClassId) option.selected = true;
+                selector.appendChild(option);
+            });
+
+            const active = getActiveClass();
+            if (!active) {
+                emptyState.classList.remove('hidden');
+                workspace.classList.add('hidden');
+                document.getElementById('class-meta-badges').innerHTML = '';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            workspace.classList.remove('hidden');
+
+            // شارات معلومات الصف
+            const metaContainer = document.getElementById('class-meta-badges');
+            metaContainer.innerHTML = `
+                <span class="bg-emerald-100 text-emerald-900 font-bold px-3 py-1 rounded-lg border border-emerald-200">المادة: ${active.subject}</span>
+                <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-lg border border-amber-200">سعة القاعة: ${active.capacity} طالب</span>
+                ${active.description ? `<span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-lg border border-slate-200">${active.description}</span>` : ''}
+            `;
+
+            // تحديث الإحصائيات وقائمة الطلاب
+            renderStats(active);
+            renderStudents();
+
+            // تحديث حقول الخطة
+            document.getElementById('plan-topic').value = active.topic || '';
+            if (active.duration) document.getElementById('plan-duration').value = active.duration;
+
+            // عرض الخطة المحفوظة إن وجدت
+            const placeholder = document.getElementById('plan-placeholder');
+            const output = document.getElementById('plan-output');
+            const btnCopy = document.getElementById('btn-copy');
+            const btnPrint = document.getElementById('btn-print');
+
+            if (active.planHtml) {
+                placeholder.classList.add('hidden');
+                output.classList.remove('hidden');
+                output.innerHTML = active.planHtml;
+                btnCopy.classList.remove('hidden');
+                btnPrint.classList.remove('hidden');
+            } else {
+                placeholder.classList.remove('hidden');
+                output.classList.add('hidden');
+                output.innerHTML = '';
+                btnCopy.classList.add('hidden');
+                btnPrint.classList.add('hidden');
+            }
+
+            // عرض سجل التعديلات
+            renderRefinementHistory(active);
+            lucide.createIcons();
+        }
+
+        // حساب وعرض الإحصائيات
+        function renderStats(active) {
+            const students = active.students;
+            const total = students.length;
+
+            document.getElementById('stat-count').textContent = `${total} / ${active.capacity}`;
+
+            if (total === 0) {
+                document.getElementById('stat-avg').textContent = '0%';
+                document.getElementById('stat-gap').textContent = 'بانتظار البيانات';
+                document.getElementById('stat-support').textContent = '0 طلاب';
+                ['excellent', 'good', 'avg', 'weak'].forEach(k => {
+                    document.getElementById(`lvl-${k}-count`).textContent = '0';
+                    document.getElementById(`bar-${k}`).style.width = '0%';
+                });
+                return;
+            }
+
+            const sum = students.reduce((acc, s) => acc + s.score, 0);
+            const avg = Math.round(sum / total);
+            document.getElementById('stat-avg').textContent = `${avg}%`;
+
+            const counts = {
+                excellent: students.filter(s => s.level === 'ممتاز').length,
+                good: students.filter(s => s.level === 'جيد').length,
+                avg: students.filter(s => s.level === 'متوسط').length,
+                weak: students.filter(s => s.level === 'ضعيف').length
+            };
+
+            document.getElementById('stat-support').textContent = `${counts.weak} ${counts.weak === 1 ? 'طالب' : 'طلاب'}`;
+
+            // تحليل الفروق الفردية
+            const scores = students.map(s => s.score);
+            const range = Math.max(...scores) - Math.min(...scores);
+            let gapText = 'متجانس نسبياً';
+            if (range >= 45) gapText = 'تفاوت حاد (يحتاج تفريقاً)';
+            else if (range >= 25) gapText = 'تفاوت متوسط';
+        // استدعاء Gemini API مع آلية إعادة المحاولة أو التوليد الذكي المدمج عند النشر العام
+        async function callGeminiAPI(systemPrompt, userPrompt) {
+            if (!apiKey || apiKey.trim() === "") {
+                throw new Error('NO_EXTERNAL_API_KEY');
+            }
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+// ... existing code ... -->
+        // محرك التوليد التربوي المحلي الذكي (يعمل تلقائياً عند النشر العام دون الحاجة لمفتاح خارجي)
+        function generateSmartLocalPlan(active, problemText = '') {
+            const students = active.students || [];
+            const totalRegistered = students.length;
+            const capacity = active.capacity || totalRegistered || 30;
+            const topic = active.topic || `منهج ${active.subject}`;
+            const duration = active.duration || 'أسبوع دراسي (4 حصص)';
+            const subject = active.subject || 'اللغة العربية';
+
+            const excellent = students.filter(s => s.level === 'ممتاز');
+            const good = students.filter(s => s.level === 'جيد');
+            const avg = students.filter(s => s.level === 'متوسط');
+            const weak = students.filter(s => s.level === 'ضعيف');
+
+            const avgScore = totalRegistered > 0
+                ? Math.round(students.reduce((acc, s) => acc + s.score, 0) / totalRegistered)
+                : 75;
+
+            const scores = students.map(s => s.score);
+            const range = scores.length > 1 ? Math.max(...scores) - Math.min(...scores) : 0;
+
+            const formatStudentList = (arr, fallbackText) => {
+                if (arr.length === 0) return fallbackText;
+                return arr.map(s => `**${s.name}** (${s.score}%${s.notes ? ` - ${s.notes}` : ''})`).join('، ');
+            };
+
+            // تحليل المشكلة الميدانية إن وُجدت
+            let problemSolutionSection = '';
+            if (problemText) {
+                let targetedAdvice = '';
+                if (problemText.includes('عدد') || problemText.includes('تشتت') || problemText.includes('ضبط')) {
+                    targetedAdvice = `
+- **تقسيم القاعة إلى مجموعات تعاونية (4-5 طلاب):** تعيين طلاب المستوى الممتاز قادةً للمجموعات لمتابعة زملائهم وتقليل الفوضى.
+- **قاعدة الـ 10 دقائق:** كسر رتابة الشرح كل 10 دقائق بسؤال تطبيقي سريع أو بطاقة إجابة جماعية لشد انتباه القاعة.
+- **التعزيز الفوري:** تخصيص لوحة نقاط أو درجات مشاركة للمجموعة الأكثر انضباطاً وتركيزاً.`;
+                } else if (problemText.includes('إعراب') || problemText.includes('قواعد') || problemText.includes('علامات')) {
+                    targetedAdvice = `
+- **خريطة المفاتيح الإعرابية:** البدء بتحديد نوع الجملة (اسمية أم فعلية) قبل النظر إلى الحركة الإعرابية.
+- **التمييز البصري بالألوان:** كتابة الجذر بلون وعلامة الإعراب (الضمة، الواو، الألف...) بلون مغاير على السبورة.
+- **التدريب التدرجي (الموجه ثم المستقل):** إعراب نموذج كامل أمام الطلاب، ثم إعراب مشترك، ثم إعراب فردي قصير.`;
+                } else if (problemText.includes('وقت') || problemText.includes('ضيق')) {
+                    targetedAdvice = `
+- **التمهيد الخاطف (3 دقائق فقط):** الدخول المباشر بمثال تطبيقي من واقع الطلاب بدلاً من المقدمات الطويلة.
+- **الاكتفاء بثلاثة أمثلة محورية:** اختيار أمثلة شاملة تغطي القاعدة كاملة وتوفير بقية التدريبات كواجب منزلي مصنف.
+- **التصحيح التبادلي السريع:** تبادل الدفاتر بين كل طالبين متجاورين لتصحيح التطبيقات الكتابية في دقيقتين.`;
+                } else if (problemText.includes('امتحان') || problemText.includes('درجات') || problemText.includes('تراجع')) {
+                    targetedAdvice = `
+- **حصة تغذية راجعة وعلاج فوري:** تخصيص أول 15 دقيقة لمناقشة الأخطاء الأكثر شيوعاً في الامتحان وتصحيحها جماعياً.
+- **ورقة عمل إنقاذ مركزة:** إعداد 5 أسئلة أساسية مبسطة للطلاب الذين تراجعت درجاتهم لإعادة بناء ثقتهم بأنفسهم.
+- **إعادة التقييم المصغر:** إجراء اختبار قصير (5 دقائق) نهاية الأسبوع لقياس التحسن الفعلي.`;
+                } else {
+                    targetedAdvice = `
+- **إعادة ضبط إيقاع الحصة:** تكييف الأمثلة والأنشطة الصفية لتعالج هذه الملاحظة مباشرة منذ الدقائق الأولى.
+- **التركيز على التطبيق العملي:** إشراك الطلاب المعنيين بالمشكلة في أنشطة قصيرة ومباشرة مع متابعة فردية من المعلم.
+- **التقويم المرحلي المستمر:** التحقق من استيعاب الطلاب قبل الانتقال من خطوة إلى أخرى.`;
+                }
+
+                problemSolutionSection = `
+## 🚨 التشخيص السريع والحلول الفورية للمشكلة المطروحة
+> **المشكلة / المستجد المسجل:** "${problemText}"
+
+**إجراءات المعالجة الفورية داخل القاعة:**
+${targetedAdvice}
+
+---
+`;
+            }
+
+            // توصيات فرع اللغة العربية
+            let subjectActivities = '';
+            if (subject.includes('القواعد') || subject.includes('النحو')) {
+                subjectActivities = `
+- **الاستقراء من النص:** استخراج الشواهد النحوية لموضوع **(${topic})** من نص أدبي قصير بدلاً من الجمل المعزولة.
+- **التطبيق الإعرابي المتدرج:** البدء بضبط أواخر الكلمات بالحركات ثم الانتقال للإعراب التفصيلي.`;
+            } else if (subject.includes('الأدب') || subject.includes('النصوص')) {
+                subjectActivities = `
+- **القراءة الجهرية المعبرة:** تدريب الطلاب على الإلقاء السليم وتمثيل المعنى والانفعال العاطفي للنص.
+- **التحليل البلاغي والفكري:** ربط أبيات أو فقرات **(${topic})** بالبيئة الأدبية واستخراج الصور الفنية.`;
+            } else if (subject.includes('الإملاء')) {
+                subjectActivities = `
+- **الإملاء المنظور والاختباري:** عرض الكلمات المفتاحية ومناقشة سبب رسمها قبل إملائها غيباً.
+- **دفتر التصويب الذاتي:** يكتب الطالب الكلمة التي أخطأ فيها ثلاث مرات في جملة مفيدة.`;
+            } else {
+                subjectActivities = `
+- **التكامل اللغوي:** ربط مهارات القراءة والفهم والتعبير الشفهي والكتابي بموضوع **(${topic})**.
+- **التطبيق العملي المباشر:** توظيف المفردات والتراكيب الجديدة في جمل من إنشاء الطلاب.`;
+            }
+
+            return `
+${problemSolutionSection}
+## 📊 أولاً: تشخيص واقع الصف والفروق الفردية (${active.name})
+- **بيئة القاعة:** السعة الكلية **(${capacity} طالباً)**، وطبيعة الصف: *${active.description || 'قاعة دراسية اعتيادية'}*.
+- **المؤشر العام للأداء:** متوسط درجات العينة المسجلة (${totalRegistered} طلاب) يبلغ **${avgScore}%**، ومدى التفاوت بين أعلى وأدنى درجة هو **${range} درجة** (${range >= 40 ? 'يستدعي تطبيق التدريس المتمايز وتوزيع المجموعات بعناية' : 'تفاوت طبيعي يسمح بالتقدم المتوازن'}).
+- **خريطة المستويات:** ممتاز (**${excellent.length}**) | جيد (**${good.length}**) | متوسط (**${avg.length}**) | يحتاج دعماً (**${weak.length}**).
+
+---
+
+## 🎯 ثانياً: الأهداف التعليمية السلوكية لموضوع «${topic}»
+1. **الهدف المعرفي:** أن يستنتج الطالب القواعد والمفاهيم الأساسية المتعلقة بـ **(${topic})** بدقة ووضوح.
+2. **الهدف المهاري:** أن يوظف الطالب ما تعلمه في حل التطبيقات اللغوية والكتابية والشفهية دون أخطاء شائعة.
+3. **الهدف الوجداني:** أن يعتز الطالب بلغته العربية ويشارك بفاعلية وانضباط مع زملائه داخل القاعة.
+
+---
+
+## ⏱️ ثالثاً: التوزيع الزمني والخطوات الإجرائية (${duration})
+1. **التمهيد والتهيئة الذهنية (15% من الوقت):** ربط الدرس السابق بموضوع **(${topic})** عبر سؤال محفّز أو مثال من واقع الحياة.
+2. **العرض والشرح التفاعلي (35% من الوقت):**
+${subjectActivities}
+3. **التطبيق الصفي والمجموعات (35% من الوقت):** توزيع أوراق العمل أو التمارين المتدرجة ومتابعة أداء الطلاب بين الصفوف.
+4. **التقويم الختامي والواجب (15% من الوقت):** تلخيص أبرز نقاط الدرس على السبورة وطرح سؤال ختامي للتحقق من الفهم.
+
+---
+
+## 🧩 رابعاً: استراتيجيات التعامل مع مستويات الطلاب (التدريس المتمايز)
+
+### 1. خطة الدعم والعلاج للطلاب الضعفاء (${weak.length} طلاب)
+- **المستهدفون:** ${formatStudentList(weak, 'الطلاب المتعثرون في الأساسيات داخل القاعة')}.
+- **الإجراء العملي:** الجلوس في المقاعد الأمامية، تبسيط القاعدة إلى خطوتين أساسيتين فقط، وتكليفهم بأسئلة الاختيار من متعدد وإكمال الفراغ لبناء الثقة، مع مراعاة ملاحظاتهم الفردية أثناء المتابعة.
+
+### 2. خطة التثبيت والتطوير للطلاب المتوسطين والجيدين (${avg.length + good.length} طلاب)
+- **المستهدفون:**
+  - *المستوى الجيد:* ${formatStudentList(good, 'طلاب المستوى الجيد')}.
+  - *المستوى المتوسط:* ${formatStudentList(avg, 'طلاب المستوى المتوسط')}.
+- **الإجراء العملي:** تدريبهم على التمارين القياسية في الكتاب المدرسي، وتشجيع الطلاب الخجولين على المشاركة الشفهية المنظمة، وتصحيح أخطائهم الجزئية أولاً بأول للارتقاء بهم نحو المستوى الممتاز.
+
+### 3. خطة الإثراء والقيادة للطلاب المتميزين (${excellent.length} طلاب)
+- **المستهدفون:** ${formatStudentList(excellent, 'الطلاب المتفوقون في القاعة')}.
+- **الإجراء العملي:** تطبيق استراتيجية **«المعلم الصغير / التعلم بالأقران»** بحيث يشرف كل طالب متميز على زميلين لمساعدتهما في التطبيق، مع تكليفهم بأسئلة تحليلية أو شواهد إثرائية إضافية.
+
+---
+
+## 📝 خامساً: التقويم والواجب المنزلي المتدرج
+- **تقويم تكويني:** ملاحظة إجابات الطلاب الشفهية والكتابية أثناء الحصة وتدوين الملاحظات في سجل المنصة.
+- **واجب منزلي بثلاثة مستويات:**
+  - *المستوى الأساسي (للجميع):* حل التمرين الأول والثاني من تدريبات الدرس.
+  - *المستوى التطبيقي (للجيد والممتاز):* كتابة ثلاث جمل مفيدة من إنشائك توظف فيها موضوع **(${topic})** مع الضبط بالشكل.
+            `.trim();
+        }
+
+        // توليد الخطة الدراسية الأولية
+        async function generateStudyPlan() {
+            const active = getActiveClass();
+            if (!active) return;
+
+            const topicInput = document.getElementById('plan-topic').value.trim();
+            const durationInput = document.getElementById('plan-duration').value;
+
+            active.topic = topicInput || `منهج ${active.subject}`;
+            active.duration = durationInput;
+            saveToStorage();
+
+            const placeholder = document.getElementById('plan-placeholder');
+            const loading = document.getElementById('plan-loading');
+            const output = document.getElementById('plan-output');
+            const btnGenerate = document.getElementById('btn-generate');
+
+            placeholder.classList.add('hidden');
+            output.classList.add('hidden');
+            loading.classList.remove('hidden');
+            btnGenerate.disabled = true;
+            btnGenerate.classList.add('opacity-60');
+
+            const systemPrompt = `أنت خبير تربوي وموجه أول في تدريس اللغة العربية ومناهجها وطرائق تدريسها.
+مهمتك مساعدة معلم اللغة العربية في بناء خطة تدريسية عملية، دقيقة، وقابلة للتطبيق الفوري داخل القاعة الدراسية بناءً على بيانات الطلاب الحقيقية (أعدادهم، درجاتهم، مستوياتهم، وملاحظاتهم الفردية).
+يجب أن تكون الخطة منظمة بتنسيق Markdown واضح، وبأسلوب عربي فصيح سلس ومباشر، وتشتمل على:
+1. **تشخيص واقع الصف والفروق الفردية**: تحليل سريع لأرقام الطلاب وتوزيعهم وكيفية استثمار ذلك.
+2. **الأهداف التعليمية السلوكية**: (معرفية، مهارية، وجدانية) مرتبطة بفرع اللغة العربية المحدد.
+3. **التوزيع الزمني والخطوات الإجرائية للحصص**: تقسيم واضح للوقت والتمهيد والعرض والتطبيق.
+4. **استراتيجيات التدريس المتمايز (التعامل مع المستويات)**:
+   - خطة مساندة وعلاج للطلاب الضعفاء (مع ذكر أسماء من ورد في القائمة إن وجدوا واقتراح معالجة لملاحظاتهم).
+   - أنشطة تثبيت للطلاب المتوسطين والجيدين.
+   - أنشطة إثرائية وتكليفات قيادية للطلاب الممتازين (مثل التعلم بالأقران).
+5. **أدوات التقويم والواجب المنزلي المتدرج**.`;
+
+            const userPrompt = `يرجى تصميم خطة دراسية متكاملة لهذا الصف بناءً على البيانات التالية:\n\n${buildClassContextPrompt(active)}`;
+
+            try {
+                let markdownResponse = '';
+                try {
+                    markdownResponse = await callGeminiAPI(systemPrompt, userPrompt);
+                } catch (apiErr) {
+                    // الانتقال السلس للمحرك التربوي المدمج ليضمن عمل المنصة 100% عند النشر العام
+                    await new Promise(res => setTimeout(res, 650));
+                    markdownResponse = generateSmartLocalPlan(active);
+                }
+
+                const parsedHtml = marked.parse(markdownResponse);
+
+                active.planHtml = parsedHtml;
+                active.rawPlanMarkdown = markdownResponse;
+                active.refinements = [];
+                saveToStorage();
+
+                loading.classList.add('hidden');
+                output.innerHTML = parsedHtml;
+                output.classList.remove('hidden');
+                document.getElementById('btn-copy').classList.remove('hidden');
+                document.getElementById('btn-print').classList.remove('hidden');
+                renderRefinementHistory(active);
+                showToast('تم توليد الخطة الدراسية بنجاح!');
+            } catch (error) {
+                loading.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+                showToast('حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى.', 'error');
+            } finally {
+                btnGenerate.disabled = false;
+                btnGenerate.classList.remove('opacity-60');
+            }
+        }
+
+        // تعديل الخطة بناءً على مشكلة ميدانية أو مستجدات يطرحها المدرس
+        async function refineStudyPlan() {
+            const active = getActiveClass();
+            if (!active) return;
+
+            const problemText = document.getElementById('problem-input').value.trim();
+            if (!problemText) {
+                showToast('يرجى كتابة المشكلة أو الملاحظة التي واجهتك أولاً', 'error');
+                return;
+            }
+
+            const placeholder = document.getElementById('plan-placeholder');
+            const loading = document.getElementById('plan-loading');
+            const output = document.getElementById('plan-output');
+            const btnRefine = document.getElementById('btn-refine');
+
+            placeholder.classList.add('hidden');
+            output.classList.add('hidden');
+            loading.classList.remove('hidden');
+            btnRefine.disabled = true;
+            btnRefine.classList.add('opacity-60');
+
+            const systemPrompt = `أنت مستشار تربوي خبير في حل المشكلات الصفية وتطوير خطط تدريس اللغة العربية.
+لدى المعلم بيانات صفه وطلابه، وقد واجه مشكلة ميدانية أو لديه معطيات جديدة يريد منك تعديل الخطة الدراسية بناءً عليها.
+قدم حلاً عملياً مباشراً في بداية الرد (تحت عنوان: "التشخيص السريع والحلول الفورية للمشكلة")، ثم أعد صياغة الخطة الدراسية الكاملة بصيغتها المعدلة والمحسّنة لتتجاوز هذه العقبة وتناسب أحدث بيانات الطلاب. استخدم تنسيق Markdown أنيق وواضح.`;
+
+            const previousPlanContext = active.rawPlanMarkdown 
+                ? `\nالخطة الدراسية السابقة التي كان يعمل عليها المعلم:\n${active.rawPlanMarkdown}\n` 
+                : '\nملاحظة: المعلم يطلب بناء خطة تراعي هذه المشكلة مباشرة.\n';
+
+            const userPrompt = `
+أحدث بيانات الصف والطلاب:
+${buildClassContextPrompt(active)}
+${previousPlanContext}
+المشكلة الميدانية أو المستجدات التي طرحها المعلم الآن:
+"${problemText}"
+
+المطلوب: تحليل المشكلة مع واقع درجات ومستويات الطلاب، وتقديم الخطة الدراسية المعدلة بأفضل طريقة ممكنة.
+            `.trim();
+
+            try {
+                let markdownResponse = '';
+                try {
+                    markdownResponse = await callGeminiAPI(systemPrompt, userPrompt);
+                } catch (apiErr) {
+                    await new Promise(res => setTimeout(res, 650));
+                    markdownResponse = generateSmartLocalPlan(active, problemText);
+                }
+
+                const parsedHtml = marked.parse(markdownResponse);
+
+                active.planHtml = parsedHtml;
+                active.rawPlanMarkdown = markdownResponse;
+                if (!active.refinements) active.refinements = [];
+                active.refinements.push(problemText);
+                saveToStorage();
+
+                document.getElementById('problem-input').value = '';
+                loading.classList.add('hidden');
+                output.innerHTML = parsedHtml;
+                output.classList.remove('hidden');
+                document.getElementById('btn-copy').classList.remove('hidden');
+                document.getElementById('btn-print').classList.remove('hidden');
+                renderRefinementHistory(active);
+                lucide.createIcons();
+                showToast('تم تحديث وتعديل الخطة الدراسية بناءً على معطياتك!');
+            } catch (error) {
+                loading.classList.add('hidden');
+                if (active.planHtml) output.classList.remove('hidden');
+                else placeholder.classList.remove('hidden');
+                showToast('تعذر تحديث الخطة حالياً، يرجى المحاولة مرة أخرى.', 'error');
+            } finally {
+                btnRefine.disabled = false;
+                btnRefine.classList.remove('opacity-60');
+            }
+        }
+
+        // نسخ نص الخطة إلى الحافظة
+        function copyPlan() {
+            const output = document.getElementById('plan-output');
+            if (!output || !output.innerText) return;
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = output.innerText;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ الخطة الدراسية إلى الحافظة بنجاح');
+            } catch (err) {
+                showToast('تعذر النسخ التلقائي، يمكنك تحديد النص ونسخه يدوياً', 'error');
+            }
+            document.body.removeChild(tempTextarea);
+        }
+    </script>
+</body>
+</html>
